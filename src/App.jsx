@@ -1,35 +1,44 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import UserFilter from './components/UserFilter'
+import UserList from './components/UserList'
 import './App.css'
+import users from './data/users'
+import { useState } from 'react'
+
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [searchText , setSearchText] = useState("")
+  const [selectedRole, setSelectedRole] = useState("all");
+  const [onlyActive, setOnlyActive] = useState(false);
+
+  const filteredUsers = users.filter(user => {
+    const nameMatch = user.name
+      .toLowerCase()
+      .includes(searchText.toLowerCase());
+
+    const roleMatch =
+      selectedRole === "all" || user.role === selectedRole;
+
+    const activeMatch =
+      onlyActive ? user.isActive : true;
+
+    return nameMatch && roleMatch && activeMatch;
+  });
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <UserFilter 
+        searchText={searchText}
+        setSearchText={setSearchText}
+        selectedRole={selectedRole}
+        setSelectedRole={setSelectedRole}
+        onlyActive={onlyActive}
+        setOnlyActive={setOnlyActive}
+      />
+      <UserList 
+        users={filteredUsers}
+      />
     </>
   )
 }
 
-export default App
+export default App;
