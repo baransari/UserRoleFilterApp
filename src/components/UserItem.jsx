@@ -1,13 +1,16 @@
+import '../styles/user-item.css'
+
+
 const UserItem = ({user}) => {
   return (
-    <div>
-        <span style={{color : user.isActive? 'green' : 'red'}}>
+    <div className="user-row">
+        <span className="name-btn" style={{color : user.isActive? 'green' : 'red'}}>
             {user.name}
         </span>
-        <span>
+        <span className="role-btn">
             {user.role}
         </span>
-        <span>
+        <span className="active-btn">
             {user.isActive ? 'Active' : 'Inactive'}
         </span>
     </div>

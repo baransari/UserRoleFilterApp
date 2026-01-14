@@ -21,7 +21,10 @@ const users = [
   { id: 17, name: "Duygu Karaca", role: "user", isActive: true },
   { id: 18, name: "Hakan Özdemir", role: "admin", isActive: false },
   { id: 19, name: "İrem Uslu", role: "editor", isActive: true },
-  { id: 20, name: "Serkan Yavuz", role: "user", isActive: false }
+  { id: 20, name: "Serkan Yavuz", role: "user", isActive: false },
+  { id: 21, name: "Baran Sari", role: "admin", isActive: true },
+  { id: 22, name: "Basak Dogan", role: "editor", isActive: true },
+  { id: 23, name: "Altay Akbaşlı", role: "user", isActive: false }
 ];
 
 export default users;
